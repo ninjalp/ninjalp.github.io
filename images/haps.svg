@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+<title>High-altitude platform and ground receiver</title>
+<defs>
+  <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#0c3154"/><stop offset="0.65" stop-color="#23689a"/><stop offset="1" stop-color="#95d6df"/>
+  </linearGradient>
+  <linearGradient id="b" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#ccfbff" stop-opacity=".45"/><stop offset="1" stop-color="#ccfbff" stop-opacity=".03"/>
+  </linearGradient>
+  <pattern id="p" width="13" height="8" patternUnits="userSpaceOnUse"><rect width="13" height="8" fill="#4384a9" stroke="#cbeff9" stroke-width=".8"/></pattern>
+</defs>
+<path fill="url(#s)" d="M0 0h360v240H0z"/>
+<g fill="#fff" opacity=".7"><circle cx="41" cy="66" r="1.6"/><circle cx="251" cy="31" r="1.6"/><circle cx="307" cy="103" r="1.5"/><circle cx="95" cy="21" r="1.4"/><circle cx="43" cy="124" r="1"/></g>
+<path d="M0 166Q161 130 360 158V240H0" fill="#ecfcff" opacity=".18"/>
+<path d="M0 174Q161 138 360 166V240H0" fill="#ecfcff" opacity=".24"/>
+<path d="m0 199 36-16 26 9 56-14 34 20 58-18 35 12 67-19 48 19v48H0" fill="#518faa"/>
+<path d="m0 197 42 13 76-12 27-7 36 13 24-4 39 8 57-13 59-8v53H0" fill="#184c71"/>
+<path d="M0 226Q95 204 183 217T360 204v36H0" fill="#092c4a"/>
+<path d="m146 66 36 141 104 1z" fill="url(#b)"/>
+<path d="m146 66 85 128" stroke="#fbd094" stroke-width="3" stroke-dasharray="6 6"/>
+<g fill="none" stroke="#99e9ef" stroke-width="3"><path d="M151 93q19-2 20-13M155 106q26-1 30-20M161 119q31-1 36-24"/></g>
+<g transform="translate(146 58) rotate(-9)" fill="#fff" stroke="#fff" stroke-linejoin="round">
+  <path d="m-111-8 103 2 7-12 8 12 117-2-6 7L8 7 3 26h-7L-9 7-106-2z"/>
+  <path d="M-99-6-12-4-10 4-100-3ZM12-4 114-6 112-3 10 4Z" fill="url(#p)" stroke="none"/>
+  <path d="M-21 20h42v4h-42zM-65-8h4v14h-4zM68-8h4v14h-4z"/>
+  <path d="M-75-10h24m9 0h-7m109 0h21" stroke-width="2.1"/>
+</g>
+<g stroke-linecap="round" stroke="#fff" stroke-width="4" fill="none">
+  <path d="m244 197-10 22m10-22 11 22m-27 1h33m-18-24-12-15"/>
+  <path d="M214 201q29 16 47-28Z" fill="#dcf9ff"/>
+</g>
+<circle cx="231" cy="181" r="5" fill="#ffb65d"/>
+</svg>

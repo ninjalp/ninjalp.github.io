@@ -1,0 +1,141 @@
+---
+layout: null
+# İsteğe bağlı. Paylaşmak istediğin profil bağlantılarını tırnakların içine yaz.
+scholar: ""
+linkedin: ""
+email: ""
+# Makale, proje ve kod bağlantıları boşsa sayfada görünmez.
+haps_paper: ""
+haps_code: ""
+uwb_paper: ""
+uwb_code: ""
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kamil Alp Çınar | Research, posters and presentations</title>
+  <meta name="description" content="Kamil Alp Çınar, Gebze Technical University. Research in wireless communication, reinforcement learning and UWB localization.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  {% assign profile = '' %}
+  {% assign cv = '' %}
+  {% for file in site.static_files %}
+    {% assign path = file.path | downcase %}
+    {% if path == '/images/profile.jpg' or path == '/images/profile.jpeg' or path == '/images/profile.png' or path == '/images/profile.webp' %}
+      {% assign profile = file.path %}
+    {% elsif path == '/cv.pdf' %}
+      {% assign cv = file.path %}
+    {% endif %}
+  {% endfor %}
+  <main>
+    <header>
+      <div class="bio">
+        <!-- İsim ve kısa özgeçmiş -->
+        <h1>Kamil Alp Çınar</h1>
+        <p>I'm an M.Sc. student in Defence Electronics at
+          <a href="https://www.gtu.edu.tr/en/kategori/3/3/display.aspx">Gebze Technical University</a> in Türkiye.</p>
+        <p>I study how wireless systems can make decisions from incomplete or delayed measurements. My thesis explores reinforcement learning for reliable communication between high-altitude platforms and ground stations.</p>
+        <nav aria-label="Profile and sections">
+          {% if page.scholar != '' %}<a href="{{ page.scholar | escape }}">Scholar</a>{% endif %}
+          {% if page.linkedin != '' %}<a href="{{ page.linkedin | escape }}">LinkedIn</a>{% endif %}
+          {% if site.github.owner_url %}<a href="{{ site.github.owner_url | escape }}">GitHub</a>{% endif %}
+          {% if page.email != '' %}<a href="mailto:{{ page.email | escape }}">Email</a>{% endif %}
+          {% if cv != '' %}<a href=".{{ cv | escape }}">CV</a>{% endif %}
+          <a href="#research">Research</a>
+          <a href="#materials">Posters &amp; slides</a>
+        </nav>
+      </div>
+      {% if profile != '' %}
+        <img class="avatar" width="224" height="224" alt="Kamil Alp Çınar" src=".{{ profile | escape }}">
+      {% else %}
+        <div class="avatar initials" aria-hidden="true">KAÇ</div>
+      {% endif %}
+    </header>
+
+    <section id="recent" hidden>
+      <h2>Recent events</h2>
+      <ul id="updates"></ul>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+      <p>My interests include wireless sensing, localization and learning from time series.</p>
+      <article>
+        <img width="180" height="120" src="images/haps.svg" alt="Radio link between a high-altitude platform and a ground receiver">
+        <div>
+          <h3>Reliable communication from high-altitude platforms</h3>
+          <p class="meta">M.Sc. thesis in progress · Gebze Technical University</p>
+          <p>How should a transmitter choose a channel when the receiver's feedback arrives late? I compare learned policies with fixed and frequency-hopping strategies in a simulated HAPS downlink.</p>
+          <div class="sources">
+            {% if page.haps_paper != '' %}<a href="{{ page.haps_paper | escape }}">Paper</a>{% endif %}
+            {% if page.haps_code != '' %}<a href="{{ page.haps_code | escape }}">Code</a>{% endif %}
+          </div>
+        </div>
+      </article>
+      <article>
+        <img width="180" height="120" src="images/uwb.svg" alt="Three UWB range circles meet at the position of a tag">
+        <div>
+          <h3>Localization with ultra-wideband signals</h3>
+          <p class="meta">Research project · Sensor fusion</p>
+          <p>I explore how to combine distance measurements from several UWB anchors to track a moving tag, especially when an obstacle blocks one of the signals.</p>
+          <div class="sources">
+            {% if page.uwb_paper != '' %}<a href="{{ page.uwb_paper | escape }}">Paper</a>{% endif %}
+            {% if page.uwb_code != '' %}<a href="{{ page.uwb_code | escape }}">Code</a>{% endif %}
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="materials">
+      <div class="section-head">
+        <h2>Presentation materials</h2>
+        <div id="filters" role="group" aria-label="Filter presentation materials" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="poster" aria-pressed="false">Posters</button>
+          <button type="button" data-filter="slides" aria-pressed="false">Slides</button>
+        </div>
+      </div>
+      {% assign total = 0 %}
+      {% assign files = site.static_files | sort: "name" | reverse %}
+      <ul id="archive">
+        {% for file in files %}
+          {% assign folder = file.path | split: '/' | slice: 1, 1 | first %}
+          {% assign extension = file.extname | downcase %}
+          {% assign kind = '' %}
+          {% if folder == 'posters' and extension == '.pdf' %}
+            {% assign kind = 'poster' %}
+          {% elsif folder == 'presentations' %}
+            {% if extension == '.pdf' or extension == '.pptx' or extension == '.ppt' or extension == '.odp' %}
+              {% assign kind = 'slides' %}
+            {% endif %}
+          {% endif %}
+          {% if kind != '' %}
+            {% assign total = total | plus: 1 %}
+            {% assign link = file.path | url_encode | replace: '%2F', '/' | replace: '+', '%20' %}
+            <li data-kind="{{ kind }}" data-name="{{ file.basename | escape }}">
+              <span class="type">{{ kind | capitalize }}</span>
+              <div class="entry">
+                <a href=".{{ link | escape }}" target="_blank" rel="noopener">{{ file.basename | replace: '_', ' ' | escape }}</a>
+                <span class="venue"></span>
+              </div>
+              <a class="download" href=".{{ link | escape }}" download="{{ file.name | escape }}" aria-label="Download {{ file.name | escape }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></svg>
+                {{ extension | remove: '.' | upcase }}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {% if total == 0 %}<p class="meta">No public posters or slides yet.</p>{% endif %}
+    </section>
+    <footer>
+      <span>Kamil Alp Çınar</span>
+      <a href="#top">Back to top</a>
+    </footer>
+  </main>
+  <script src="archive.js"></script>
+</body>
+</html>
