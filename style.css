@@ -67,3 +67,48 @@ footer{display:flex;justify-content:space-between;border-top:1px solid var(--lin
   nav a+a:before{margin:0 .42rem}
 }
 @media print{.download,footer,#filters{display:none}.avatar{max-width:9rem}article,#archive li{break-inside:avoid}main{width:100%;margin:0}}
+.email{text-align:center;margin-top:.25rem}
+nav.sections{margin:2rem 0 0;gap:.6rem 1.7rem;padding:.8rem 0;border-block:1px solid var(--line)}
+nav.sections a+a:before{display:none}
+#recent{margin-top:1.8rem}
+#updates li{margin:.48rem 0}
+#research article+.extra{margin-top:1.4rem}
+summary{cursor:pointer;color:var(--blue);width:fit-content;padding:.28rem 0}
+summary:hover{text-decoration:underline;text-underline-offset:.22em}
+dt{font-weight:700;margin-top:.8rem}
+dd{margin:.1rem 0 .9rem}
+.papers li,.talks li{display:grid;grid-template-columns:4.4rem minmax(0,1fr);gap:1rem;align-items:baseline}
+.papers li+li,.talks li+li{margin-top:1.2rem}
+.papers h3{font-size:1.06rem}
+.papers p,.talks p{margin-top:.13rem}
+.year,.talks li>span{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums}
+.subhead{font-weight:400;font-size:1.28rem;margin:1.85rem 0 .95rem}
+.training+.training{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1.3rem}
+.course{display:grid;grid-template-columns:1fr 10rem;gap:1.5rem;align-items:center}
+.course>div:only-child{grid-column:1/-1}
+.course p+p{margin-top:.55rem}
+.thumb{padding:0;display:block;background:transparent;box-shadow:0 1px 5px #18304924}
+.thumb img,.credential img{width:100%;height:auto;display:block;border-radius:2px}
+.thumb:hover{outline:2px solid var(--blue);outline-offset:3px}
+.credential{margin-top:.34rem}
+.credential img{margin:.75rem 0}
+.credential>a{font-size:.94rem}
+#other-certificates li{margin-top:.85rem}
+#archive:not(:has(li)){display:none}
+#archive:has(li){margin-bottom:1.6rem}
+.talks{margin-top:.9rem}
+@media(max-width:45rem){
+ nav.sections{gap:.65rem 1.1rem;font-size:.95rem;margin-top:1.25rem}
+ .papers li,.talks li{grid-template-columns:3rem minmax(0,1fr);gap:.7rem}
+ .course{grid-template-columns:1fr 7.5rem;gap:1.15rem;align-items:start}
+ .course .thumb{margin-top:.25rem}
+}
+@media(max-width:34rem){
+ .course{display:block}
+ .course .thumb{width:9rem;margin-top:.85rem}
+ .papers li{display:block}
+ .papers h3{margin:.12rem 0}
+ .talks li{grid-template-columns:3rem minmax(0,1fr)}
+ nav.sections{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:.6rem .35rem;align-items:center}
+}
+@media print{.sections,.thumb{display:none}.course{display:block}.papers li,.training{break-inside:avoid}}

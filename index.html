@@ -1,22 +1,77 @@
 ---
 layout: null
-# İsteğe bağlı. Paylaşmak istediğin profil bağlantılarını tırnakların içine yaz.
+# Bağlantıyı gizlemek için değerini "" olarak bırak.
+ieee: "https://ieeexplore.ieee.org/author/111454202386503"
+linkedin: "https://www.linkedin.com/in/ninjalp32/"
+email: "kalpcinar2049@gmail.com"
 scholar: ""
-linkedin: ""
-email: ""
-# Makale, proje ve kod bağlantıları boşsa sayfada görünmez.
 haps_paper: ""
 haps_code: ""
 uwb_paper: ""
 uwb_code: ""
+
+# Yeni yayın eklemek için aşağıdaki kayıtlardan birini kopyala.
+papers:
+  - title: "Improvement of Spatial Robustness in UWB Fall Detection via Temporal Differencing"
+    authors: "K. A. Çınar and A. Güneş"
+    venue: "IEEE Sensors Letters"
+    year: "2026"
+    doi: "10.1109/LSENS.2026.3707978"
+  - title: "Multi-Frequency Path-Loss Fingerprinting-Based Localization Using Deep Neural Networks"
+    authors: "K. A. Çınar and M. S. J. Solaija"
+    venue: "29th International Conference on Information Fusion (FUSION)"
+    year: "2026"
+    doi: "10.23919/FUSION67272.2026.11726563"
+  - title: "Fall Detection Using UWB Distance Measurements with a Hybrid CNN–GRU Model"
+    authors: "K. A. Çınar, T. S. Tekin, O. Dik and A. Güneş"
+    venue: "IEEE Sensor Data Fusion (SDF)"
+    year: "2025"
+    doi: "10.1109/SDF67080.2025.11329457"
+  - title: "Fall Detection Using UWB Data"
+    authors: "K. A. Çınar, T. S. Tekin, O. Dik and A. Güneş"
+    venue: "33rd Signal Processing and Communications Applications Conference (SIU)"
+    year: "2025"
+    doi: "10.1109/SIU66497.2025.11112503"
+
+# Kabul edilen atölye bildirileri ve programlar
+workshop_papers:
+  - year: "2026"
+    title: "Real-to-Sim-to-Real Geometry-Aware Fall Trajectory Augmentation for Spatially Robust UWB Fall Detection"
+    authors: "K. A. Çınar and A. Güneş"
+    venue: "NeurIPS 2026 Workshop on World Models in Physical AI"
+    url: "https://www.worldmodels-physicalai.com/"
+    label: "Workshop program"
+  - year: "2026"
+    title: "Cross-Link Deep RF Fingerprinting for Selective User Identification in Two-Hop HAPS Relay Networks"
+    authors: "K. A. Çınar and M. S. J. Solaija"
+    venue: "IEEE GLOBECOM 2026 · 6th Workshop on Machine Learning and Deep Learning for Wireless Security"
+    url: "https://sites.google.com/view/ml-dl-wireless-sec/6th-workshop"
+    label: "Workshop program"
+
+# Sertifika için key, certificates/ içindeki dosyanın uzantısız adıdır.
+training:
+  - key: "isac"
+    title: "Integrated Sensing and Communication (ISAC) Winter School"
+    dates: "23–25 November 2026"
+    host: "TÜBİTAK TBAE and Istanbul Medipol University"
+    note: "I studied how radar sensing and data transmission can share the same radio hardware and spectrum, and how waveform design affects both tasks."
+    credential: "Certificate of Completion"
+    url: "https://tbae.tubitak.gov.tr/integrated-sensing-and-communication/"
+  - key: "neuroscience"
+    title: "In Vivo Neuroscience Workshop"
+    dates: "14–18 September 2026"
+    host: "Koç University, Graduate School of Health Sciences · Istanbul"
+    note: "I observed how researchers record neural activity and connect those measurements to behavior. The workshop brought together sensor design, electrophysiology and data analysis."
+    credential: "Certificate of Participation"
+    url: "https://www.linkedin.com/posts/kocuniversitygraduateschoolofhealthsciences_in-vivo-neuroscience-workshop-1418-september-activity-7492625630220423168-fHig"
 ---
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kamil Alp Çınar | Research, posters and presentations</title>
-  <meta name="description" content="Kamil Alp Çınar, Gebze Technical University. Research in wireless communication, reinforcement learning and UWB localization.">
+  <title>Kamil Alp Çınar | Research, publications and workshops</title>
+  <meta name="description" content="Kamil Alp Çınar, Gebze Technical University. Research on RF sensing, UWB fall detection, localization and reliable aerial communications. Publications, workshops, posters and slides.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
@@ -33,20 +88,17 @@ uwb_code: ""
   <main>
     <header>
       <div class="bio">
-        <!-- İsim ve kısa özgeçmiş -->
         <h1>Kamil Alp Çınar</h1>
-        <p>I'm an M.Sc. student in Defence Electronics at
-          <a href="https://www.gtu.edu.tr/en/kategori/3/3/display.aspx">Gebze Technical University</a> in Türkiye.</p>
-        <p>I study how wireless systems can make decisions from incomplete or delayed measurements. My thesis explores reinforcement learning for reliable communication between high-altitude platforms and ground stations.</p>
-        <nav aria-label="Profile and sections">
-          {% if page.scholar != '' %}<a href="{{ page.scholar | escape }}">Scholar</a>{% endif %}
+        <p>I'm an electronics engineer and M.Sc. student in Defence Electronics at <a href="https://www.gtu.edu.tr/en/kategori/3/3/display.aspx">Gebze Technical University</a> in Türkiye.</p>
+        <p>I use radio measurements to track motion, detect falls and estimate location. In my thesis, I study how high-altitude platforms can maintain a reliable link when interference changes faster than feedback arrives.</p>
+        <nav aria-label="Profiles">
+          {% if page.ieee != '' %}<a href="{{ page.ieee | escape }}">IEEE Xplore</a>{% endif %}
           {% if page.linkedin != '' %}<a href="{{ page.linkedin | escape }}">LinkedIn</a>{% endif %}
+          {% if page.scholar != '' %}<a href="{{ page.scholar | escape }}">Scholar</a>{% endif %}
           {% if site.github.owner_url %}<a href="{{ site.github.owner_url | escape }}">GitHub</a>{% endif %}
-          {% if page.email != '' %}<a href="mailto:{{ page.email | escape }}">Email</a>{% endif %}
           {% if cv != '' %}<a href=".{{ cv | escape }}">CV</a>{% endif %}
-          <a href="#research">Research</a>
-          <a href="#materials">Posters &amp; slides</a>
         </nav>
+        {% if page.email != '' %}<div class="email"><a href="mailto:{{ page.email | escape }}">{{ page.email | escape }}</a></div>{% endif %}
       </div>
       {% if profile != '' %}
         <img class="avatar" width="224" height="224" alt="Kamil Alp Çınar" src=".{{ profile | escape }}">
@@ -54,21 +106,28 @@ uwb_code: ""
         <div class="avatar initials" aria-hidden="true">KAÇ</div>
       {% endif %}
     </header>
+    <nav class="sections" aria-label="Sections">
+      <a href="#research">Research</a><a href="#publications">Publications</a>
+      <a href="#training">Workshops &amp; certificates</a><a href="#materials">Posters &amp; slides</a>
+    </nav>
 
-    <section id="recent" hidden>
+    <section id="recent">
       <h2>Recent events</h2>
-      <ul id="updates"></ul>
+      <ul id="updates">
+        <li><time datetime="2026-12">Dec 2026</time><div>Workshop paper on <a href="#workshop-papers">simulating fall trajectories</a> at NeurIPS.</div></li>
+        <li><time datetime="2026-12">Dec 2026</time><div>Workshop paper on <a href="#workshop-papers">RF fingerprinting in HAPS relay networks</a> at IEEE GLOBECOM.</div></li>
+        <li><time datetime="2026-11">Nov 2026</time><div>I completed the <a href="#isac">ISAC Winter School</a> at TÜBİTAK TBAE.</div></li>
+      </ul>
     </section>
 
     <section id="research">
       <h2>Research</h2>
-      <p>My interests include wireless sensing, localization and learning from time series.</p>
       <article>
         <img width="180" height="120" src="images/haps.svg" alt="Radio link between a high-altitude platform and a ground receiver">
         <div>
           <h3>Reliable communication from high-altitude platforms</h3>
           <p class="meta">M.Sc. thesis in progress · Gebze Technical University</p>
-          <p>How should a transmitter choose a channel when the receiver's feedback arrives late? I compare learned policies with fixed and frequency-hopping strategies in a simulated HAPS downlink.</p>
+          <p>How should a transmitter select a channel when feedback arrives late? In a simulated HAPS downlink, I compare reinforcement learning with fixed and frequency-hopping strategies by measuring how much data reaches the receiver.</p>
           <div class="sources">
             {% if page.haps_paper != '' %}<a href="{{ page.haps_paper | escape }}">Paper</a>{% endif %}
             {% if page.haps_code != '' %}<a href="{{ page.haps_code | escape }}">Code</a>{% endif %}
@@ -76,29 +135,134 @@ uwb_code: ""
         </div>
       </article>
       <article>
+        <img width="180" height="120" src="images/fall.svg" alt="A wearable tag changes its distance from a fixed anchor during a fall">
+        <div>
+          <h3>Detecting falls across different room layouts</h3>
+          <p>I synchronized ultra-wideband (UWB) measurements with video to study falls. I then tested whether changes in distance over time help a model recognize a fall when the sensors move to new positions.</p>
+          <div class="sources"><a href="https://doi.org/10.1109/LSENS.2026.3707978">IEEE Sensors Letters</a><a href="#workshop-papers">Trajectory augmentation</a></div>
+        </div>
+      </article>
+      <article>
+        <img width="180" height="120" src="images/pathloss.svg" alt="Radio links from three locations meet at a receiver on a city street">
+        <div>
+          <h3>City-scale localization from radio fingerprints</h3>
+          <p>Two locations can have similar signal strengths at one frequency. I combined path-loss measurements at 0.8, 7 and 28 GHz and used a neural network to find locations with similar radio fingerprints.</p>
+          <div class="sources"><a href="https://doi.org/10.23919/FUSION67272.2026.11726563">FUSION 2026 paper</a></div>
+        </div>
+      </article>
+      <article>
         <img width="180" height="120" src="images/uwb.svg" alt="Three UWB range circles meet at the position of a tag">
         <div>
-          <h3>Localization with ultra-wideband signals</h3>
-          <p class="meta">Research project · Sensor fusion</p>
-          <p>I explore how to combine distance measurements from several UWB anchors to track a moving tag, especially when an obstacle blocks one of the signals.</p>
+          <h3>Indoor tracking with ultra-wideband signals</h3>
+          <p>I estimate a moving tag’s trajectory from timestamped distances to several anchors. I use filtering and sensor fusion to handle missing readings and measurements distorted by obstacles.</p>
           <div class="sources">
             {% if page.uwb_paper != '' %}<a href="{{ page.uwb_paper | escape }}">Paper</a>{% endif %}
             {% if page.uwb_code != '' %}<a href="{{ page.uwb_code | escape }}">Code</a>{% endif %}
           </div>
         </div>
       </article>
+      <details class="extra">
+        <summary>More projects in computer vision, antennas and robotics</summary>
+        <dl>
+          <dt>Feature matching and visual place recognition</dt>
+          <dd>I compared a ResNet-34 feature detector with SIFT and ORB on stereo images. For place recognition, I used a vocabulary tree to retrieve similar views and GPS to check the matches.</dd>
+          <dt>Microstrip antenna design</dt>
+          <dd>I designed a four-element patch array at 2.655 GHz in CST Microwave Studio and simulated its impedance matching, gain, directivity and efficiency.</dd>
+          <dt>Vehicle navigation</dt>
+          <dd>I built UWB localization and motor-control components for an automated guided vehicle. At D7 Teknoloji, I also worked on path following for an agricultural vehicle using GPS, inertial data and cameras.</dd>
+        </dl>
+      </details>
     </section>
 
+    <section id="publications">
+      <h2>Publications</h2>
+      <ul class="papers">
+        {% for item in page.papers %}
+        <li>
+          <span class="year">{{ item.year | escape }}</span>
+          <div><h3><a href="https://doi.org/{{ item.doi | escape }}">{{ item.title | escape }}</a></h3>
+            <p>{{ item.authors | escape }}</p><p class="meta">{{ item.venue | escape }}</p></div>
+        </li>
+        {% endfor %}
+      </ul>
+      <h3 id="workshop-papers" class="subhead">Accepted workshop papers</h3>
+      <ul class="papers">
+        {% for item in page.workshop_papers %}
+        <li><span class="year">{{ item.year | escape }}</span><div>
+          <h3>{{ item.title | escape }}</h3>
+          <p>{{ item.authors | escape }}</p>
+          <p class="meta">{{ item.venue | escape }} · <a href="{{ item.url | escape }}">{{ item.label | escape }}</a></p>
+        </div></li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section id="training">
+      <h2>Workshops &amp; certificates</h2>
+      {% for course in page.training %}
+        {% assign certificate = '' %}
+        {% assign format = '' %}
+        {% for file in site.static_files %}
+          {% assign folder = file.path | split: '/' | slice: 1, 1 | first %}
+          {% assign ext = file.extname | downcase %}
+          {% if folder == 'certificates' and file.basename == course.key %}
+            {% if ext == '.png' or ext == '.jpg' or ext == '.jpeg' or ext == '.webp' or ext == '.pdf' %}
+              {% assign certificate = file.path | url_encode | replace: '%2F', '/' | replace: '+', '%20' %}
+              {% assign format = ext %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+        <div class="training" id="{{ course.key | escape }}">
+          <div class="course">
+            <div><h3><a href="{{ course.url | escape }}">{{ course.title | escape }}</a></h3>
+              <p class="meta">{{ course.dates | escape }} · {{ course.host | escape }}</p>
+              <p>{{ course.note | escape }}</p>
+            </div>
+            {% if certificate != '' and format != '.pdf' %}
+            <button type="button" class="thumb" aria-label="View {{ course.title | escape }} certificate" aria-expanded="false" aria-controls="view-{{ course.key | escape }}">
+              <img src=".{{ certificate | escape }}" loading="lazy" alt="{{ course.credential | escape }} for {{ course.title | escape }}">
+            </button>
+            {% endif %}
+          </div>
+          {% if certificate == '' %}
+            <p class="meta">{{ course.credential | escape }}</p>
+          {% elsif format == '.pdf' %}
+            <a href=".{{ certificate | escape }}">{{ course.credential | escape }} (PDF)</a>
+          {% else %}
+            <details id="view-{{ course.key | escape }}" class="credential">
+              <summary>View {{ course.credential | escape }}</summary>
+              <img src=".{{ certificate | escape }}" loading="lazy" alt="{{ course.title | escape }} · {{ course.credential | escape }} · Kamil Alp Çınar">
+              <a href=".{{ certificate | escape }}" download="{{ course.key | escape }}{{ format }}">Download certificate</a>
+            </details>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <ul id="other-certificates">
+        {% for file in site.static_files %}
+          {% assign folder = file.path | split: '/' | slice: 1, 1 | first %}
+          {% assign ext = file.extname | downcase %}
+          {% if folder == 'certificates' %}
+            {% if ext == '.pdf' or ext == '.jpg' or ext == '.png' or ext == '.jpeg' or ext == '.webp' %}
+              {% assign known = false %}
+              {% for course in page.training %}{% if course.key == file.basename %}{% assign known = true %}{% endif %}{% endfor %}
+              {% unless known %}
+                {% assign link = file.path | url_encode | replace: '%2F', '/' | replace: '+', '%20' %}
+                <li><a href=".{{ link | escape }}">{{ file.basename | replace: '_', ' ' | escape }}</a></li>
+              {% endunless %}
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </section>
     <section id="materials">
       <div class="section-head">
-        <h2>Presentation materials</h2>
+        <h2>Posters &amp; slides</h2>
         <div id="filters" role="group" aria-label="Filter presentation materials" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="poster" aria-pressed="false">Posters</button>
           <button type="button" data-filter="slides" aria-pressed="false">Slides</button>
         </div>
       </div>
-      {% assign total = 0 %}
       {% assign files = site.static_files | sort: "name" | reverse %}
       <ul id="archive">
         {% for file in files %}
@@ -113,7 +277,6 @@ uwb_code: ""
             {% endif %}
           {% endif %}
           {% if kind != '' %}
-            {% assign total = total | plus: 1 %}
             {% assign link = file.path | url_encode | replace: '%2F', '/' | replace: '+', '%20' %}
             <li data-kind="{{ kind }}" data-name="{{ file.basename | escape }}">
               <span class="type">{{ kind | capitalize }}</span>
@@ -129,7 +292,12 @@ uwb_code: ""
           {% endif %}
         {% endfor %}
       </ul>
-      {% if total == 0 %}<p class="meta">No public posters or slides yet.</p>{% endif %}
+      <ul class="talks">
+        <li><span>Poster</span><div><a href="https://epapers2.org/sensors2026/ESR/session_view.php?session_id=72">UWB fall detection via temporal differencing</a><p class="meta">IEEE SENSORS 2026 · Rotterdam, Netherlands · Conference program</p></div></li>
+        <li><span>Talk</span><div><a href="https://www.ntnu.edu/fusion2026/thursday">Multi-frequency path-loss fingerprinting</a><p class="meta">FUSION 2026 · Trondheim, Norway · Conference program</p></div></li>
+        <li><span>Talk</span><div><a href="https://www.fkie.fraunhofer.de/content/dam/fkie/en/documents/sdf-symposium-2025/SDF_Symposium_2025_Program.pdf">Fall detection with a hybrid CNN–GRU model</a><p class="meta">SDF 2025 · Bonn, Germany · Conference program (PDF)</p></div></li>
+        <li><span>Talk</span><div><a href="https://siu2025.isikun.edu.tr/program_en.php">Fall detection using UWB data</a><p class="meta">SIU 2025 · Şile, Türkiye · Conference program</p></div></li>
+      </ul>
     </section>
     <footer>
       <span>Kamil Alp Çınar</span>

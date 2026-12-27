@@ -35,6 +35,20 @@
       updates.append(recent);
     }
   }
+  const recents = document.getElementById("updates");
+  const ordered = [...recents.children].sort((a, b) =>
+    b.querySelector("time").dateTime.localeCompare(a.querySelector("time").dateTime));
+  recents.replaceChildren(...ordered.slice(0, 3));
+  document.getElementById("recent").hidden = ordered.length === 0;
+  for (const thumb of document.querySelectorAll(".thumb")) {
+    const disclosure = document.getElementById(thumb.getAttribute("aria-controls"));
+    if (!disclosure) continue;
+    thumb.addEventListener("click", () => {
+      disclosure.open = !disclosure.open;
+      if (disclosure.open) disclosure.scrollIntoView({block: "nearest"});
+    });
+    disclosure.addEventListener("toggle", () => thumb.setAttribute("aria-expanded", String(disclosure.open)));
+  }
   const filters = document.getElementById("filters");
   if (new Set(list.map(row => row.dataset.kind)).size > 1) {
     filters.hidden = false;

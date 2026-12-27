@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img">
+<title>UWB range measurements as a person falls</title>
+<desc>Three successive positions of a wearable tag relative to one fixed radio anchor.</desc>
+<rect width="360" height="240" fill="#eff8fa"/>
+<path d="M0 212H360V240H0Z" fill="#d4e7ef"/>
+<path d="M0 212H360" stroke="#93b7c9" stroke-width="3"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <g stroke="#1973a8">
+    <circle cx="67" cy="53" r="13.5" fill="#1973a8" stroke="none"/>
+    <path d="m66 123-9 40-9 42h12m6-82 10 41 8 41h12" stroke-width="13"/>
+    <path d="M67 84 66 125" stroke-width="24"/>
+    <path d="M63 84 45 112l-2 27M75 83l19 25 1 27" stroke-width="10.5"/>
+  </g>
+  <g stroke="#168883" opacity=".53">
+    <circle cx="195" cy="94" r="13.5" fill="#168883" stroke="none"/>
+    <path d="m144 155-19 31-31 19h10m40-50 10 25-26 24 10 1" stroke-width="13"/>
+    <path d="M174 117 144 155" stroke-width="24"/>
+    <path d="m174 117 30 9 17 26m-55-24-13-28-20-12" stroke-width="10.5"/>
+  </g>
+  <g stroke="#123d60">
+    <circle cx="302" cy="197" r="14" fill="#123d60" stroke="none"/>
+    <path d="m234 197-41-14-39 14-6-9m86 9-41 7h-41l-6-10" stroke-width="13"/>
+    <path d="M274 196h-41" stroke-width="24"/>
+    <path d="m271 200 26 7 29-5m-52-9-29-15-26 1" stroke-width="10.5"/>
+  </g>
+</g>
+<g fill="none" stroke-width="3" stroke="#258b99" stroke-dasharray="7 6">
+  <path d="M316 36 67 97M316 36 163 132M316 36 260 196"/>
+</g>
+<g fill="#eb8420" stroke="#fff" stroke-width="3">
+  <circle cx="67" cy="97" r="7.5"/><circle cx="163" cy="132" r="7.5"/><circle cx="260" cy="196" r="7.5"/>
+</g>
+<g transform="translate(316 36) rotate(-37)" stroke="#123d60" stroke-linecap="round">
+  <path stroke-width="3.5" fill="none" d="M-20-9a22 22 0 0 0 0 18M-28-15a32 32 0 0 0 0 30"/>
+</g>
+<rect x="304" y="24" width="24" height="24" rx="4" fill="#123d60" stroke="#fff" stroke-width="3"/>
+<circle cx="316" cy="36" r="3.5" fill="#fff"/>
+</svg>
