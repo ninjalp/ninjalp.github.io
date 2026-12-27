@@ -11,27 +11,50 @@ uwb_paper: ""
 uwb_code: ""
 
 # Yeni yayın eklemek için aşağıdaki kayıtlardan birini kopyala.
+# Sunum türünü (presentation) ve etkinliğin yerini (location) burada güncelle.
+# program bağlantısı olan sunumlar Posters & slides bölümünde de görünür.
 papers:
   - title: "Improvement of Spatial Robustness in UWB Fall Detection via Temporal Differencing"
     authors: "K. A. Çınar and A. Güneş"
     venue: "IEEE Sensors Letters"
     year: "2026"
     doi: "10.1109/LSENS.2026.3707978"
+    presentation: "Poster"
+    location: "Rotterdam, Netherlands"
+    short_title: "UWB fall detection via temporal differencing"
+    program: "https://epapers2.org/sensors2026/ESR/session_view.php?session_id=72"
+    event: "IEEE SENSORS 2026"
   - title: "Multi-Frequency Path-Loss Fingerprinting-Based Localization Using Deep Neural Networks"
     authors: "K. A. Çınar and M. S. J. Solaija"
     venue: "29th International Conference on Information Fusion (FUSION)"
     year: "2026"
     doi: "10.23919/FUSION67272.2026.11726563"
+    presentation: "Talk"
+    location: "Trondheim, Norway"
+    short_title: "Multi-frequency path-loss fingerprinting"
+    program: "https://www.ntnu.edu/fusion2026/thursday"
+    event: "FUSION 2026"
   - title: "Fall Detection Using UWB Distance Measurements with a Hybrid CNN–GRU Model"
     authors: "K. A. Çınar, T. S. Tekin, O. Dik and A. Güneş"
     venue: "IEEE Sensor Data Fusion (SDF)"
     year: "2025"
     doi: "10.1109/SDF67080.2025.11329457"
+    presentation: "Talk"
+    location: "Bonn, Germany"
+    short_title: "Fall detection with a hybrid CNN–GRU model"
+    program: "https://www.fkie.fraunhofer.de/content/dam/fkie/en/documents/sdf-symposium-2025/SDF_Symposium_2025_Program.pdf"
+    event: "SDF 2025"
+    label: "Conference program (PDF)"
   - title: "Fall Detection Using UWB Data"
     authors: "K. A. Çınar, T. S. Tekin, O. Dik and A. Güneş"
     venue: "33rd Signal Processing and Communications Applications Conference (SIU)"
     year: "2025"
     doi: "10.1109/SIU66497.2025.11112503"
+    presentation: "Talk"
+    location: "Şile, İstanbul, Türkiye"
+    short_title: "Fall detection using UWB data"
+    program: "https://siu2025.isikun.edu.tr/program_en.php"
+    event: "SIU 2025"
 
 # Kabul edilen atölye bildirileri ve programlar
 workshop_papers:
@@ -39,12 +62,23 @@ workshop_papers:
     title: "Real-to-Sim-to-Real Geometry-Aware Fall Trajectory Augmentation for Spatially Robust UWB Fall Detection"
     authors: "K. A. Çınar and A. Güneş"
     venue: "NeurIPS 2026 Workshop on World Models in Physical AI"
+    location: "Sydney, Australia"
+    recent_text: "simulating fall trajectories"
+    recent_event: "NeurIPS"
+    recent_month: "2026-12"
     url: "https://www.worldmodels-physicalai.com/"
     label: "Workshop program"
   - year: "2026"
     title: "Cross-Link Deep RF Fingerprinting for Selective User Identification in Two-Hop HAPS Relay Networks"
     authors: "K. A. Çınar and M. S. J. Solaija"
     venue: "IEEE GLOBECOM 2026 · 6th Workshop on Machine Learning and Deep Learning for Wireless Security"
+    location: "Macau SAR, China"
+    recent_text: "RF fingerprinting in HAPS relay networks"
+    recent_event: "IEEE GLOBECOM"
+    recent_month: "2026-12"
+    presentation: "Talk"
+    event: "IEEE GLOBECOM 2026"
+    short_title: "Cross-link RF fingerprinting in two-hop HAPS relay networks"
     url: "https://sites.google.com/view/ml-dl-wireless-sec/6th-workshop"
     label: "Workshop program"
 
@@ -114,8 +148,12 @@ training:
     <section id="recent">
       <h2>Recent events</h2>
       <ul id="updates">
-        <li><time datetime="2026-12">Dec 2026</time><div>Workshop paper on <a href="#workshop-papers">simulating fall trajectories</a> at NeurIPS.</div></li>
-        <li><time datetime="2026-12">Dec 2026</time><div>Workshop paper on <a href="#workshop-papers">RF fingerprinting in HAPS relay networks</a> at IEEE GLOBECOM.</div></li>
+        {% for item in page.workshop_papers %}
+          {% if item.recent_month and item.recent_text %}
+            {% assign start_date = item.recent_month | append: '-01' %}
+            <li><time datetime="{{ item.recent_month | escape }}">{{ start_date | date: "%b %Y" }}</time><div>{{ item.presentation | default: "Workshop paper" | escape }} on <a href="#workshop-papers">{{ item.recent_text | escape }}</a> at {{ item.recent_event | default: item.venue | escape }}{% if item.location %} · {{ item.location | escape }}{% endif %}</div></li>
+          {% endif %}
+        {% endfor %}
         <li><time datetime="2026-11">Nov 2026</time><div>I completed the <a href="#isac">ISAC Winter School</a> at TÜBİTAK TBAE.</div></li>
       </ul>
     </section>
@@ -181,7 +219,14 @@ training:
         <li>
           <span class="year">{{ item.year | escape }}</span>
           <div><h3><a href="https://doi.org/{{ item.doi | escape }}">{{ item.title | escape }}</a></h3>
-            <p>{{ item.authors | escape }}</p><p class="meta">{{ item.venue | escape }}</p></div>
+            <p>{{ item.authors | escape }}</p>
+            <p class="meta">{{ item.venue | escape }}</p>
+            {% if item.presentation %}
+            <p class="meta">
+              <strong>{{ item.presentation | escape }}</strong>{% if item.event and item.presentation == 'Poster' %} at {{ item.event | escape }}{% endif %}{% if item.location %} · {{ item.location | escape }}{% endif %}{% if item.program %} · <a href="{{ item.program | escape }}">{{ item.label | default: "Conference program" | escape }}</a>{% endif %}
+            </p>
+            {% endif %}
+          </div>
         </li>
         {% endfor %}
       </ul>
@@ -191,7 +236,12 @@ training:
         <li><span class="year">{{ item.year | escape }}</span><div>
           <h3>{{ item.title | escape }}</h3>
           <p>{{ item.authors | escape }}</p>
-          <p class="meta">{{ item.venue | escape }} · <a href="{{ item.url | escape }}">{{ item.label | escape }}</a></p>
+          <p class="meta">{{ item.venue | escape }}</p>
+          <p class="meta">
+            {% if item.presentation %}<strong>{{ item.presentation | escape }}</strong> · {% endif %}
+            {% if item.location %}{{ item.location | escape }} · {% endif %}
+            <a href="{{ item.url | escape }}">{{ item.label | escape }}</a>
+          </p>
         </div></li>
         {% endfor %}
       </ul>
@@ -293,10 +343,28 @@ training:
         {% endfor %}
       </ul>
       <ul class="talks">
-        <li><span>Poster</span><div><a href="https://epapers2.org/sensors2026/ESR/session_view.php?session_id=72">UWB fall detection via temporal differencing</a><p class="meta">IEEE SENSORS 2026 · Rotterdam, Netherlands · Conference program</p></div></li>
-        <li><span>Talk</span><div><a href="https://www.ntnu.edu/fusion2026/thursday">Multi-frequency path-loss fingerprinting</a><p class="meta">FUSION 2026 · Trondheim, Norway · Conference program</p></div></li>
-        <li><span>Talk</span><div><a href="https://www.fkie.fraunhofer.de/content/dam/fkie/en/documents/sdf-symposium-2025/SDF_Symposium_2025_Program.pdf">Fall detection with a hybrid CNN–GRU model</a><p class="meta">SDF 2025 · Bonn, Germany · Conference program (PDF)</p></div></li>
-        <li><span>Talk</span><div><a href="https://siu2025.isikun.edu.tr/program_en.php">Fall detection using UWB data</a><p class="meta">SIU 2025 · Şile, Türkiye · Conference program</p></div></li>
+        {% for item in page.workshop_papers %}
+          {% if item.presentation %}
+            <li>
+              <span>{{ item.presentation | escape }}</span>
+              <div>
+                <a href="{{ item.url | escape }}">{{ item.short_title | default: item.title | escape }}</a>
+                <p class="meta">{{ item.event | default: item.venue | escape }}{% if item.location %} · {{ item.location | escape }}{% endif %} · {{ item.label | escape }}</p>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
+        {% for item in page.papers %}
+          {% if item.presentation and item.program %}
+            <li>
+              <span>{{ item.presentation | escape }}</span>
+              <div>
+                <a href="{{ item.program | escape }}">{{ item.short_title | default: item.title | escape }}</a>
+                <p class="meta">{{ item.event | default: item.venue | escape }}{% if item.location %} · {{ item.location | escape }}{% endif %} · {{ item.label | default: "Conference program" | escape }}</p>
+              </div>
+            </li>
+          {% endif %}
+        {% endfor %}
       </ul>
     </section>
     <footer>
